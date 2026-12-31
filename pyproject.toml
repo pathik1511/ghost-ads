@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghost-ads"
+version = "0.1.0.dev0"
+description = "Measure ad lift from user-level holdout tests."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pathik Patel" }]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["linearmodels>=7.0", "mypy>=2.0", "numpy>=2.0", "pytest>=9.0"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+pythonpath = ["."] # makes simulator/ importable; it is not shipped in the wheel
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src", "simulator", "tests"]
+strict = true

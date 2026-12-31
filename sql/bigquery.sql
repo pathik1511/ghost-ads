@@ -1,0 +1,1 @@
+-- Placeholder: BigQuery aggregation query. The input columns are not settled yet.

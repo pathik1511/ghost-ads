@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Core imports with no third-party packages
+        run: |
+          python -m pip install .
+          python -c "import ghost_ads.estimators, ghost_ads.power, ghost_ads.checks"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest
+      - run: python -m mypy
