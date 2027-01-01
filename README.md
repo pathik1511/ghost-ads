@@ -6,17 +6,21 @@
 
 Ads are shown to people who look likely to buy. Compare the people who saw an ad with the people who did not, and the ad takes credit for sales it did not cause.
 
-![The naive comparison reports 66% lift when the true lift is 10%](docs/lift.svg)
+![The naive comparison reports 66% lift when the true lift is 10%](https://raw.githubusercontent.com/pathik1511/ghost-ads/main/docs/lift.svg)
 
 In this simulated test, ads really raise purchases by 10%. The naive comparison reports 66%. Run the same campaign with ads that do nothing, and it still reports 51%.
 
 The fix is a holdout test. Put a random group of users in control, show them no ads, and log who *would have* seen one (a "ghost ad"). Then compare like with like. `ghost-ads` does that calculation from ten columns of totals, using only built-in Python.
 
-**Status: pre-alpha.** Not on PyPI yet, and names may change before v0.1.
+**Status: alpha.** Names may still change in later versions.
 
 ## Example
 
-Requires Python 3.11 or later. From a copy of this repository, run `python -m pip install .`
+Requires Python 3.11 or later and Git. The package is not on PyPI yet, so install it from GitHub:
+
+```
+python -m pip install git+https://github.com/pathik1511/ghost-ads@v0.1.0
+```
 
 ```python
 from ghost_ads.estimators import Row, ghost_ads
@@ -34,7 +38,7 @@ Lift 8.0%, 95% interval 2.6% to 13.6%
 
 These are the totals behind the chart. Of 99,899 treatment users who saw the ad, 3,038 bought. Of 100,001 control users who would have seen it, 2,817 bought.
 
-The [quickstart notebook](examples/quickstart.ipynb) runs a whole test from start to finish on made-up customers.
+The [quickstart notebook](https://github.com/pathik1511/ghost-ads/blob/main/examples/quickstart.ipynb) runs a whole test from start to finish on made-up customers.
 
 ## Which method to use
 
@@ -55,7 +59,7 @@ Each returns `absolute` lift, `relative` lift and `warnings`. Each lift has a `v
 
 ## Your own data
 
-[`sql/bigquery.sql`](sql/bigquery.sql) turns customer-level tables into these totals. It counts each customer once, and keeps customers who bought nothing. Pass each row of the result to `Row(...)`, in the same column order.
+[`sql/bigquery.sql`](https://github.com/pathik1511/ghost-ads/blob/main/sql/bigquery.sql) turns customer-level tables into these totals. It counts each customer once, and keeps customers who bought nothing. Pass each row of the result to `Row(...)`, in the same column order.
 
 Before you trust a lift, call `check(rows, treat_share=0.5)` from `ghost_ads.checks` with every row of the test and the share of users you planned to put in treatment. It warns when the groups are not the planned sizes, when the ghost log looks wrong and when control users saw the ad.
 
@@ -95,8 +99,7 @@ Here, ghost ads find a 10% lift with less than a third of the users that `itt` n
 
 ## Roadmap
 
-- **v0.1:** the methods above, on PyPI.
-- **Next:** SQL for Snowflake, Databricks and Redshift.
+- **Next:** PyPI, and SQL for Snowflake, Databricks and Redshift.
 - **v0.2:** a simulation study of when a published method for narrower intervals ([Deng et al., 2021](https://arxiv.org/abs/2112.13299)) fails in ad tests. It is a study, not a new recommended estimator.
 
 ## Method
@@ -107,7 +110,7 @@ The absolute lift formulas were checked against the authors' [January 2017 versi
 
 Intervals are this package's own choice: the delta method for standard errors, and Fieller's method for relative lift. The evidence for them is the gates above.
 
-All data in this repository is simulated. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+All data in this repository is simulated. To contribute, see [CONTRIBUTING.md](https://github.com/pathik1511/ghost-ads/blob/main/CONTRIBUTING.md).
 
 ## License
 

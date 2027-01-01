@@ -41,5 +41,8 @@ def test_notebook_output_is_current() -> None:
 
 
 def test_readme_links_to_files_that_exist() -> None:
-    links = [link for link in re.findall(r"\]\(([^)]+)\)", README) if not link.startswith("http")]
-    assert links and all((ROOT / link).is_file() for link in links)
+    """The links are full addresses, because PyPI also shows the README and cannot follow relative ones."""
+    site = r"https://(?:github|raw\.githubusercontent)\.com/pathik1511/ghost-ads/(?:blob/)?main/"
+    assert all(link.startswith("https://") for link in re.findall(r"\]\(([^)]+)\)", README))
+    files = re.findall(rf"\]\({site}([^)]+)\)", README)
+    assert len(files) == 4 and all((ROOT / file).is_file() for file in files)
