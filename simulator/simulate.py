@@ -51,7 +51,7 @@ class Config:
         """Exposure and baseline purchase rates, indexed by [observed, hidden]."""
 
         def spread(average: float, observed_ratio: float, hidden_ratio: float) -> Floats:
-            relative = np.outer([1.0, observed_ratio], [1.0, hidden_ratio])
+            relative: Floats = np.outer([1.0, observed_ratio], [1.0, hidden_ratio])
             return average * relative / float((self.cell_shares() * relative).sum())
 
         return (
@@ -62,7 +62,8 @@ class Config:
     def cell_shares(self) -> Floats:
         """Share of users in each [observed, hidden] cell."""
         s, h = self.observed.share, self.hidden.share
-        return np.outer([1 - s, s], [1 - h, h])
+        shares: Floats = np.outer([1 - s, s], [1 - h, h])
+        return shares
 
 
 class Lift(NamedTuple):
