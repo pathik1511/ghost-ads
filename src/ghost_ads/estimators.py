@@ -174,4 +174,7 @@ def predicted_ghost_ads(rows: Iterable[Row], confidence: float = 0.95) -> Result
 
 def naive(rows: Iterable[Row], confidence: float = 0.95) -> Result:
     """Exposed vs unexposed users inside the treatment arm. Biased: always warn."""
-    raise NotImplementedError
+    treatment = [r for r in rows if r.treated]
+    exposed = _exposed_users(treatment)
+    result = _compare(exposed, _minus(_all_users(treatment), exposed), confidence)
+    return result._replace(warnings=("biased: exposed users often buy more even without ads", *result.warnings))
