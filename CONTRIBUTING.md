@@ -12,7 +12,10 @@ Activate it with `.venv\Scripts\activate` on Windows or `source .venv/bin/activa
 python -m pip install -e ".[dev]"
 python -m pytest
 python -m mypy
+python -m simulator.validate
 ```
+
+The last command runs the release gates. No version is released until all four pass.
 
 ## Rules
 

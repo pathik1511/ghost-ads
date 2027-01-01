@@ -11,6 +11,8 @@ from typing import NamedTuple
 import numpy as np
 from numpy.typing import NDArray
 
+from ghost_ads.estimators import Row
+
 Bools = NDArray[np.bool_]
 Floats = NDArray[np.float64]
 ByIntent = tuple[float, float]  # rate for users with (low, high) hidden intent
@@ -86,19 +88,6 @@ class Users:
     y: Floats
     hidden: NDArray[np.int64]
     would_expose: Bools
-
-
-class Row(NamedTuple):
-    treated: bool
-    predicted: bool
-    ghost: bool
-    stratum: int
-    n: int
-    sum_y: float
-    sum_y2: float
-    n_exposed: int
-    sum_xy: float
-    sum_xy2: float
 
 
 def truth(config: Config) -> Truth:
