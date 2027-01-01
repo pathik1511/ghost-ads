@@ -169,6 +169,8 @@ def predicted_ghost_ads(rows: Iterable[Row], confidence: float = 0.95) -> Result
     warnings = _warnings(relative, c)
     if any(r.treated and not r.predicted and r.n_exposed for r in rows):
         warnings += ("some exposed users have P=0: the LATE leaves them out",)
+    if exposure < 10 * math.sqrt(exposure_var):
+        warnings += ("small exposure difference between arms: the LATE and its intervals may be inaccurate",)
     return Result(Measure(late, se, late - z * se, late + z * se), relative, warnings)
 
 

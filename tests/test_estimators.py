@@ -145,6 +145,20 @@ def test_warnings() -> None:
     assert not predicted_ghost_ads(fully_predicted).warnings
 
 
+@pytest.mark.parametrize(("exposed", "warns"), [(90, True), (110, False)])
+def test_late_warns_when_exposure_difference_is_below_10_standard_errors(exposed: int, warns: bool) -> None:
+    """90 of 10,000 is 9.5 standard errors above zero and 110 is 10.5.
+
+    In simulations with 10 or more, 95% intervals missed the truth 4% to 5% of the time. At 2 or 3, they missed 0% to 1%
+    (far too wide), or up to 9% when control users also saw ads and exposed users bought far more.
+    """
+    rows = [
+        purchases(True, True, False, n=10_000, y=300, n_exposed=exposed, xy=10),
+        purchases(False, True, False, n=10_000, y=300),
+    ]
+    assert any("small exposure" in warning for warning in predicted_ghost_ads(rows).warnings) == warns
+
+
 @pytest.mark.parametrize("name", ESTIMATORS)
 def test_empty_comparison_group_is_rejected(name: str) -> None:
     with pytest.raises(ValueError, match="no "):
