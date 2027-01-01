@@ -17,6 +17,8 @@ python -m simulator.validate
 
 The last command runs the release gates. No version is released until all four pass.
 
+The tests also check every output shown in the README, its chart and the notebook. If you change a result on purpose, redraw the chart with `python -m simulator.chart` and run the notebook again.
+
 ## Rules
 
 - `src/ghost_ads/` uses only the Python standard library. NumPy and linearmodels are for the simulator and tests; mypy only checks types.
