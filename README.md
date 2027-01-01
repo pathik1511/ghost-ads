@@ -16,10 +16,10 @@ The fix is a holdout test. Put a random group of users in control, show them no 
 
 ## Example
 
-Requires Python 3.11 or later and Git. Install version 0.1.0 from GitHub:
+Requires Python 3.11 or later.
 
 ```
-python -m pip install git+https://github.com/pathik1511/ghost-ads@v0.1.0
+pip install ghost-ads
 ```
 
 ```python
