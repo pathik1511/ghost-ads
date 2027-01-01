@@ -59,6 +59,10 @@ def _all_users(rows: list[Row]) -> _Group:
     return _Group(sum(r.n for r in rows), sum(r.sum_y for r in rows), sum(r.sum_y2 for r in rows))
 
 
+def _exposed_users(rows: list[Row]) -> _Group:
+    return _Group(sum(r.n_exposed for r in rows), sum(r.sum_xy for r in rows), sum(r.sum_xy2 for r in rows))
+
+
 def _compare(ads: _Group, no_ads: _Group, confidence: float) -> Result:
     """Lift of one group's mean over another's."""
     if not ads.n or not no_ads.n:
@@ -98,12 +102,15 @@ def itt(rows: Iterable[Row], confidence: float = 0.95) -> Result:
 
 def psa(rows: Iterable[Row], confidence: float = 0.95) -> Result:
     """Exposed treatment users vs control users shown the PSA (G=1)."""
-    raise NotImplementedError
+    return ghost_ads(rows, confidence)
 
 
 def ghost_ads(rows: Iterable[Row], confidence: float = 0.95) -> Result:
     """Exposed treatment users vs ghost-exposed control users (G=1)."""
-    raise NotImplementedError
+    rows = list(rows)
+    treatment = _exposed_users([r for r in rows if r.treated])
+    control = _all_users([r for r in rows if not r.treated and r.ghost])
+    return _compare(treatment, control, confidence)
 
 
 def predicted_ghost_ads(rows: Iterable[Row], confidence: float = 0.95) -> Result:
