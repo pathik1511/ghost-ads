@@ -16,7 +16,7 @@ The fix is a holdout test. Put a random group of users in control, show them no 
 
 ## Example
 
-Requires Python 3.11 or later and Git. The package is not on PyPI yet, so install it from GitHub:
+Requires Python 3.11 or later and Git. Install version 0.1.0 from GitHub:
 
 ```
 python -m pip install git+https://github.com/pathik1511/ghost-ads@v0.1.0
@@ -99,7 +99,7 @@ Here, ghost ads find a 10% lift with less than a third of the users that `itt` n
 
 ## Roadmap
 
-- **Next:** PyPI, and SQL for Snowflake, Databricks and Redshift.
+- **Next:** SQL for Snowflake, Databricks and Redshift.
 - **v0.2:** a simulation study of when a published method for narrower intervals ([Deng et al., 2021](https://arxiv.org/abs/2112.13299)) fails in ad tests. It is a study, not a new recommended estimator.
 
 ## Method
